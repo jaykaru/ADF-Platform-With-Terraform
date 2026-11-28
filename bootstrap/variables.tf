@@ -28,14 +28,14 @@ variable "state_container_name" {
 }
 
 variable "state_blob_principal_object_ids" {
-  description = "Map of stable labels to Microsoft Entra object IDs that need access to state blobs."
+  description = "Stable labels mapped to Microsoft Entra object IDs requiring state blob access. Include local_user."
   type        = map(string)
 
   validation {
-    condition = length(var.state_blob_principal_object_ids) > 0 && alltrue([
+    condition = contains(keys(var.state_blob_principal_object_ids), "local_user") && alltrue([
       for object_id in values(var.state_blob_principal_object_ids) :
       can(regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", object_id))
     ]) && length(distinct([for object_id in values(var.state_blob_principal_object_ids) : lower(object_id)])) == length(var.state_blob_principal_object_ids)
-    error_message = "Provide at least one unique Microsoft Entra object ID in GUID format."
+    error_message = "Provide local_user and unique Microsoft Entra object IDs in GUID format."
   }
 }
