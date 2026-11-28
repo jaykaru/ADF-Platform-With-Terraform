@@ -17,3 +17,11 @@ resource "azurerm_data_factory" "this" {
 
   tags = var.tags
 }
+
+
+resource "azurerm_data_factory_credential_user_managed_identity" "this" {
+  name            = "cred-${var.data_factory_name}"
+  data_factory_id = azurerm_data_factory.this.id
+  identity_id     = var.user_assigned_identity_id
+  description     = "User-assigned managed identity credential for ADF linked services"
+}
