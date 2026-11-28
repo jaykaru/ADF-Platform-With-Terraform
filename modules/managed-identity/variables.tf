@@ -11,6 +11,6 @@ variable "location" {
 }
 
 variable "tags" {
-  type    = map(string)
-  default = {}
+  description = "Tags applied to the managed identity."
+  type        = map(string)
 }
