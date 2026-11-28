@@ -73,3 +73,8 @@ resource "azurerm_role_assignment" "state_blob_contributor" {
   role_definition_name = "Storage Blob Data Contributor"
   principal_id         = each.value
 }
+
+moved {
+  from = azurerm_role_assignment.state_blob_contributor
+  to   = azurerm_role_assignment.state_blob_contributor["local_user"]
+}
