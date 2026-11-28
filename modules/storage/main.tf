@@ -14,8 +14,8 @@ resource "azurerm_storage_account" "this" {
   allow_nested_items_to_be_public = false
   # Hardened configuration:
   # Storage Account keys cannot be used for authorization can be done in future
-  shared_access_key_enabled       = true
-  public_network_access_enabled   = var.public_network_access_enabled
+  shared_access_key_enabled     = true
+  public_network_access_enabled = var.public_network_access_enabled
 
   # Blob versioning is not supported on accounts with a hierarchical namespace.
   blob_properties {
@@ -37,5 +37,5 @@ resource "azurerm_storage_container" "this" {
   name                  = each.value
   storage_account_id    = azurerm_storage_account.this.id
   container_access_type = "private"
- 
+
 }

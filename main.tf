@@ -23,8 +23,8 @@ module "storage" {
   account_replication_type   = var.account_replication_type
   soft_delete_retention_days = var.soft_delete_retention_days
   container_names            = var.container_names
-  
-  tags                          = local.common_tags
+
+  tags = local.common_tags
 }
 
 module "adf_identity" {
@@ -65,8 +65,8 @@ module "data_factory" {
 
 // Assign the managed identity the "Storage Blob Data Contributor" role on the storage account
 resource "azurerm_role_assignment" "adf_storage" {
-  scope                = module.storage.id # where the role assignment applies, in this case the storage account
-  role_definition_name = "Storage Blob Data Contributor" # what role is being assigned
+  scope                = module.storage.id                # where the role assignment applies, in this case the storage account
+  role_definition_name = "Storage Blob Data Contributor"  # what role is being assigned
   principal_id         = module.adf_identity.principal_id # who is being assigned the role, identity
 
   #don't perform the extra Entra service-principal lookup when creating the RBAC assignment, which can help when the UAMI has just been created in the same Terraform deployment.
