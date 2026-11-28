@@ -80,14 +80,14 @@ resource "azurerm_role_assignment" "adf_storage" {
 # }
 
 // Create a managed private endpoint for the storage account in the Data Factory's managed virtual network
-# resource "azurerm_data_factory_managed_private_endpoint" "storage" {
-#   name               = "mpe-adf-storage"
-#   data_factory_id    = module.data_factory.id
-#   target_resource_id = module.storage.id
+resource "azurerm_data_factory_managed_private_endpoint" "storage" {
+  name               = "mpe-adf-storage"
+  data_factory_id    = module.data_factory.id
+  target_resource_id = module.storage.id
 
-#Create private connectivity from the ADF Managed VNet to this Storage Account's Data Lake/DFS endpoint.
-#   subresource_name   = "dfs"
-# }
+  #Create private connectivity from the ADF Managed VNet to this Storage Account's Data Lake/DFS endpoint.
+  subresource_name = "dfs"
+}
 
 # resource "azurerm_data_factory_managed_private_endpoint" "storage_blob" {
 #   name               = "mpe-adf-storage-blob"
