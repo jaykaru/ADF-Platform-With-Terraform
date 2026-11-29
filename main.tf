@@ -103,7 +103,7 @@ resource "azurerm_data_factory_managed_private_endpoint" "key_vault" {
 
 
 # To view or create secret in key vault in portal you need to assign the "Key Vault Secrets Officer" role to the appropriate users or service principals.
-resource "azurerm_role_assignment" "keyvault_admins" {
+resource "azurerm_role_assignment" "keyvault_secrets_officer" {
   for_each = toset(var.key_vault_admin_object_ids)
 
   scope                = module.key_vault.id
