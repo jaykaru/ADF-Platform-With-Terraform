@@ -92,6 +92,14 @@ resource "azurerm_data_factory_managed_private_endpoint" "storage" {
   subresource_name = "dfs"
 }
 
+resource "azurerm_data_factory_managed_private_endpoint" "key_vault" {
+  name = "mpe-adf-keyvault"
+  data_factory_id = module.data_factory.id
+  target_resource_id = module.key_vault.id
+
+  subresource_name = "vault"
+}
+
 
 
 # To view or create secret in key vault in portal you need to assign the "Key Vault Secrets Officer" role to the appropriate users or service principals.
