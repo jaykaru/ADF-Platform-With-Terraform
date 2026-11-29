@@ -50,7 +50,7 @@ variable "soft_delete_retention_days" {
 variable "container_names" {
   description = "Names of the private ADLS Gen2 containers (file systems) to create."
   type        = list(string)
- 
+
 
   validation {
     condition     = alltrue([for c in var.container_names : can(regex("^[a-z0-9]([a-z0-9-]{1,61}[a-z0-9])$", c)) && !strcontains(c, "--")])
