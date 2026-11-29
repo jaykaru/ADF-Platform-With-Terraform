@@ -18,10 +18,6 @@ variable "tenant_id" {
   type        = string
 }
 
-variable "soft_delete_retention_days" {
-  description = "Soft-delete retention period, set when the vault is created."
-  type        = number
-}
 
 variable "purge_protection_enabled" {
   description = "Whether to enable irreversible purge protection."
