@@ -18,34 +18,40 @@ variable "tenant_id" {
   type        = string
 }
 
-
-variable "purge_protection_enabled" {
-  description = "Whether to enable irreversible purge protection."
-  type        = bool
-}
-
-variable "public_network_access_enabled" {
-  description = "Whether public network access is enabled."
-  type        = bool
-}
-
-variable "account_replication_type" {
-  description = "Replication type for the platform Storage Account."
+variable "key_vault_name" {
+  description = "Globally unique Key Vault name for this environment."
   type        = string
-  default     = "LRS"
+
+  validation {
+    condition     = can(regex("^[a-zA-Z][a-zA-Z0-9-]{1,22}[a-zA-Z0-9]$", var.key_vault_name)) && !strcontains(var.key_vault_name, "--")
+    error_message = "The Key Vault name must be 3-24 letters, numbers or non-consecutive hyphens, start with a letter, and end with a letter or number."
+  }
 }
 
-variable "soft_delete_retention_days" {
-  description = "Number of days deleted Storage objects are retained."
+variable "key_vault_soft_delete_retention_days" {
+  description = "Number of days to retain soft-deleted Key Vault objects; cannot be changed after vault creation."
   type        = number
-  default     = 7
+
+
+  validation {
+    condition     = var.key_vault_soft_delete_retention_days >= 7 && var.key_vault_soft_delete_retention_days <= 90 && floor(var.key_vault_soft_delete_retention_days) == var.key_vault_soft_delete_retention_days
+    error_message = "Key Vault soft-delete retention must be a whole number from 7 to 90 days."
+  }
 }
 
-variable "container_names" {
-  description = "ADLS Gen2 containers created for the platform."
-  type        = list(string)
-  default     = ["raw", "curated"]
+variable "key_vault_purge_protection_enabled" {
+  description = "Enable irreversible Key Vault purge protection after the retention policy is approved."
+  type        = bool
 }
+
+variable "key_vault_public_network_access_enabled" {
+  description = "Allow public Key Vault access until private connectivity is ready."
+  type        = bool
+}
+
+
+
+
 
 variable "tags" {
   description = "Tags applied to the vault."

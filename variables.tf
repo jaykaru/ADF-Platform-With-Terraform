@@ -32,25 +32,21 @@ variable "storage_account_name" {
 variable "storage_public_network_access_enabled" {
   description = "Allow public network access to data storage until private connectivity is ready."
   type        = bool
-  default     = true
 }
 
 variable "account_replication_type" {
   description = "Replication type for the platform Storage Account."
   type        = string
-  default     = "LRS"
 }
 
 variable "soft_delete_retention_days" {
   description = "Number of days deleted Storage objects are retained."
   type        = number
-  default     = 7
 }
 
 variable "container_names" {
   description = "ADLS Gen2 containers created for the platform."
   type        = list(string)
-  default     = ["raw", "curated"]
 }
 
 variable "key_vault_name" {
@@ -66,7 +62,7 @@ variable "key_vault_name" {
 variable "key_vault_soft_delete_retention_days" {
   description = "Number of days to retain soft-deleted Key Vault objects; cannot be changed after vault creation."
   type        = number
-  default     = 7
+
 
   validation {
     condition     = var.key_vault_soft_delete_retention_days >= 7 && var.key_vault_soft_delete_retention_days <= 90 && floor(var.key_vault_soft_delete_retention_days) == var.key_vault_soft_delete_retention_days
@@ -77,13 +73,11 @@ variable "key_vault_soft_delete_retention_days" {
 variable "key_vault_purge_protection_enabled" {
   description = "Enable irreversible Key Vault purge protection after the retention policy is approved."
   type        = bool
-  default     = false
 }
 
 variable "key_vault_public_network_access_enabled" {
   description = "Allow public Key Vault access until private connectivity is ready."
   type        = bool
-  default     = true
 }
 
 

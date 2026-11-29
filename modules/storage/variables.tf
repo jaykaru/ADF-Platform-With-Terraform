@@ -26,7 +26,7 @@ variable "tags" {
 variable "account_replication_type" {
   description = "Replication type, for example LRS or GRS."
   type        = string
-  default     = "LRS"
+
   validation {
     condition = contains(
       ["LRS", "GRS", "RAGRS", "ZRS", "GZRS", "RAGZRS"],
@@ -40,19 +40,17 @@ variable "account_replication_type" {
 variable "public_network_access_enabled" {
   description = "Whether the storage account accepts traffic from public networks."
   type        = bool
-  default     = true
 }
 
 variable "soft_delete_retention_days" {
   description = "Days to keep deleted blobs and containers."
   type        = number
-  default     = 7
 }
 
 variable "container_names" {
   description = "Names of the private ADLS Gen2 containers (file systems) to create."
   type        = list(string)
-  default     = ["raw", "curated"]
+ 
 
   validation {
     condition     = alltrue([for c in var.container_names : can(regex("^[a-z0-9]([a-z0-9-]{1,61}[a-z0-9])$", c)) && !strcontains(c, "--")])
