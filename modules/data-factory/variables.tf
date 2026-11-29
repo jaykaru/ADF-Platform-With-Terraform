@@ -23,3 +23,8 @@ variable "location" {
 variable "tags" {
   type = map(string)
 }
+
+variable "integration_runtime_name" {
+  description = "Name of the Azure Integration Runtime using the ADF Managed Virtual Network."
+  type        = string
+}

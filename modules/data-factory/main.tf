@@ -25,3 +25,15 @@ resource "azurerm_data_factory_credential_user_managed_identity" "this" {
   identity_id     = var.user_assigned_identity_id
   description     = "User-assigned managed identity credential for ADF linked services"
 }
+
+resource "azurerm_data_factory_integration_runtime_azure" "managed_vnet" {
+  name            = var.integration_runtime_name
+  data_factory_id = azurerm_data_factory.this.id
+  location        = var.location
+
+  virtual_network_enabled = true
+
+  depends_on = [
+    azurerm_data_factory.this
+  ]
+}
