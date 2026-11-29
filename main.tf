@@ -50,17 +50,17 @@ module "data_factory" {
 #   to   = module.key_vault.azurerm_key_vault.this
 # }
 
-# module "key_vault" {
-#   source                        = "./modules/key-vault"
-#   name                          = var.key_vault_name
-#   location                      = azurerm_resource_group.main.location
-#   resource_group_name           = azurerm_resource_group.main.name
-#   tenant_id                     = data.azurerm_client_config.current.tenant_id
-#   soft_delete_retention_days    = var.key_vault_soft_delete_retention_days
-#   purge_protection_enabled      = var.key_vault_purge_protection_enabled
-#   public_network_access_enabled = var.key_vault_public_network_access_enabled
-#   tags                          = local.common_tags
-# }
+module "key_vault" {
+  source                        = "./modules/key-vault"
+  name                          = var.key_vault_name
+  location                      = azurerm_resource_group.main.location
+  resource_group_name           = azurerm_resource_group.main.name
+  tenant_id                     = data.azurerm_client_config.current.tenant_id
+  soft_delete_retention_days    = var.key_vault_soft_delete_retention_days
+  purge_protection_enabled      = var.key_vault_purge_protection_enabled
+  public_network_access_enabled = var.key_vault_public_network_access_enabled
+  tags                          = local.common_tags
+}
 
 
 // Assign the managed identity the "Storage Blob Data Contributor" role on the storage account
@@ -73,11 +73,13 @@ resource "azurerm_role_assignment" "adf_storage" {
   skip_service_principal_aad_check = true
 }
 
-# resource "azurerm_role_assignment" "adf_keyvault" {
-#   scope                = module.key_vault.id
-#   role_definition_name = "Key Vault Secrets User"
-#   principal_id         = module.adf_identity.principal_id # 
-# }
+resource "azurerm_role_assignment" "adf_keyvault" {
+  scope                = module.key_vault.id
+  role_definition_name = "Key Vault Secrets User"
+  principal_id         = module.adf_identity.principal_id 
+
+  skip_service_principal_aad_check = true
+}
 
 // Create a managed private endpoint for the storage account in the Data Factory's managed virtual network
 resource "azurerm_data_factory_managed_private_endpoint" "storage" {
@@ -89,19 +91,14 @@ resource "azurerm_data_factory_managed_private_endpoint" "storage" {
   subresource_name = "dfs"
 }
 
-# resource "azurerm_data_factory_managed_private_endpoint" "storage_blob" {
-#   name               = "mpe-adf-storage-blob"
-#   data_factory_id    = module.data_factory.id
-#   target_resource_id = module.storage.id
-#   subresource_name   = "blob"
-# }
+
 
 # To view or create secret in key vault in portal you need to assign the "Key Vault Secrets Officer" role to the appropriate users or service principals.
-# resource "azurerm_role_assignment" "keyvault_admins" {
-#   for_each = toset(var.key_vault_admin_object_ids)
+resource "azurerm_role_assignment" "keyvault_admins" {
+  for_each = toset(var.key_vault_admin_object_ids)
 
-#   scope                = module.key_vault.id
-#   role_definition_name = "Key Vault Secrets Officer"
-#   principal_id         = each.value
-# }
+  scope                = module.key_vault.id
+  role_definition_name = "Key Vault Secrets Officer"
+  principal_id         = each.value
+}
 
