@@ -1,12 +1,12 @@
-# output "key_vault_id" {
-#   description = "Resource ID of the environment's Key Vault."
-#   value       = module.key_vault.id
-# }
+output "key_vault_id" {
+  description = "Resource ID of the environment's Key Vault."
+  value       = module.key_vault.id
+}
 
-# output "key_vault_uri" {
-#   description = "URI of the environment's Key Vault."
-#   value       = module.key_vault.vault_uri
-# }
+output "key_vault_uri" {
+  description = "URI of the environment's Key Vault."
+  value       = module.key_vault.vault_uri
+}
 
 output "resource_group_name" {
   description = "Name of the ADF platform Resource Group."
