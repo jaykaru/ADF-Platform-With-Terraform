@@ -76,7 +76,7 @@ resource "azurerm_role_assignment" "adf_storage" {
 resource "azurerm_role_assignment" "adf_keyvault" {
   scope                = module.key_vault.id
   role_definition_name = "Key Vault Secrets User"
-  principal_id         = module.adf_identity.principal_id 
+  principal_id         = module.adf_identity.principal_id
 
   skip_service_principal_aad_check = true
 }
