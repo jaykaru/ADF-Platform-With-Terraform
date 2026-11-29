@@ -93,8 +93,8 @@ resource "azurerm_data_factory_managed_private_endpoint" "storage" {
 }
 
 resource "azurerm_data_factory_managed_private_endpoint" "key_vault" {
-  name = "mpe-adf-keyvault"
-  data_factory_id = module.data_factory.id
+  name               = "mpe-adf-keyvault"
+  data_factory_id    = module.data_factory.id
   target_resource_id = module.key_vault.id
 
   subresource_name = "vault"
