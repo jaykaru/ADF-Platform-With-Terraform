@@ -53,4 +53,14 @@ output "adf_credential_name" {
   value       = module.data_factory.credential_name
 }
 
+output "adf_integration_runtime_name" {
+  description = "Name of the ADF Managed VNet Integration Runtime."
+  value       = module.data_factory.integration_runtime_name
+}
+
+output "adf_integration_runtime_id" {
+  description = "Resource ID of the ADF Managed VNet Integration Runtime."
+  value       = module.data_factory.integration_runtime_id
+}
+
 

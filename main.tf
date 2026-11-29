@@ -42,6 +42,7 @@ module "data_factory" {
   location            = azurerm_resource_group.main.location
 
   user_assigned_identity_id = module.adf_identity.id
+  integration_runtime_name  = "ir-adf-managed-${var.environment}"
   tags                      = local.common_tags
 }
 
